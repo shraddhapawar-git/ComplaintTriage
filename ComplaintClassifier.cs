@@ -77,7 +77,7 @@ public sealed class ComplaintClassifier
             Rules:
             - category must be one of: {{string.Join(", ", Categories)}}
             - urgency must be one of: {{string.Join(", ", Urgencies)}}
-            - summary is a plain sentence of at most 12 words.
+            - summary is a plain sentence of 10 words or fewer. Count the words before answering.
 
             <email>
             From: {{from}}

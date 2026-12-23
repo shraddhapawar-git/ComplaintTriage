@@ -4,6 +4,7 @@ using ComplaintTriage;
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
 builder.Services.AddSingleton<AuditRepository>();
+builder.Services.AddSingleton<ComplaintClassifier>();
 
 var host = builder.Build();
 host.Run();

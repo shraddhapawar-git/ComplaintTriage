@@ -33,7 +33,7 @@ public sealed class ComplaintClassifier
                 if (TryParse(raw, out var result, out var error))
                     return new ClassifyOutcome(result, attempt, null);
 
-                lastError = $"Invalid JSON: {error}";
+                lastError = $"Invalid JSON: {error}. Raw reply: {(raw.Length > 300 ? raw[..300] : raw)}";
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -48,7 +48,7 @@ public sealed class ComplaintClassifier
     {
         MessageCreateParams parameters = new()
         {
-            MaxTokens = 200,
+            MaxTokens = 1024,
             Model = Model.ClaudeHaiku5_5,
             Messages = [new UserMessageParam(prompt)],
         };

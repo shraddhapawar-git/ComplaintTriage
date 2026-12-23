@@ -49,7 +49,7 @@ public sealed class Worker(
     {
         using var client = new ImapClient();
         await client.ConnectAsync("imap.gmail.com", 993, SecureSocketOptions.SslOnConnect, ct);
-        await client.AuthenticateAsync(_user, _password, ct);
+        await client.AuthenticateAsync(_user!, _password!, ct);
 
         var inbox = client.Inbox;
         await inbox.OpenAsync(FolderAccess.ReadWrite, ct);

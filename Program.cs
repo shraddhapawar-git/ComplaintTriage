@@ -1,5 +1,10 @@
 
 using ComplaintTriage;
+if (args.Contains("--eval"))
+{
+    await EvalRunner.RunAsync();
+    return;
+}
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHostedService<Worker>();
